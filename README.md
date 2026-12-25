@@ -9,7 +9,7 @@ results are not real vehicle performance.
 
 ## Scope
 Version 1 is a point-mass car on a circuit described by curvature, limited by
-power, drag, braking and cornering grip.
+power, drag, braking and cornering grip, with optional downforce.
 
 Version 1 simulates a flying lap and compares car setups on one sample circuit:
 
@@ -18,11 +18,12 @@ Version 1 simulates a flying lap and compares car setups on one sample circuit:
 | Baseline | 58.78 | |
 | +10% grip | 56.82 | -1.96 |
 | +10% power | 58.34 | -0.44 |
+| +Downforce (and its extra drag) | 55.35 | -3.43 |
 
 ![Setup comparison](results/comparison.png)
 
 ## Assumptions
-- [docs/longitudinal.md](docs/longitudinal.md): drag, top speed, braking and base assumptions
+- [docs/longitudinal.md](docs/longitudinal.md): drag, top speed, downforce, braking and base assumptions
 - [docs/lap-time.md](docs/lap-time.md): cornering, lap method, results and limitations
 
 ## Planned features
@@ -31,7 +32,7 @@ Version 1 simulates a flying lap and compares car setups on one sample circuit:
 - [x] Cornering speed limit from grip and curvature
 - [x] Speed profile and lap time
 - [x] Comparison of car setups on one circuit
-- [ ] Downforce
+- [x] Downforce
 
 ## How to run
 ```bash

@@ -3,21 +3,21 @@ from math import sqrt
 
 import numpy as np
 
-from longitudinal import G, top_speed
+from longitudinal import top_speed
 
 
 def speed_limit(car, curvature):
     """Highest speed (m/s) the car can hold at this curvature, set by grip or power."""
-    grip = car.mu * car.mass * G
     # Tyres must supply cornering force and the drive force that cancels drag.
-    cornering = np.sqrt(grip / np.hypot(car.mass * curvature, car.drag_k))
-    return np.minimum(cornering, top_speed(car))
+    demand = np.hypot(car.mass * curvature, car.drag_k)
+    top = top_speed(car)
+    # If grip still covers demand at top speed, power is the limit (downforce can outgrow demand).
+    return np.sqrt(car.grip(0) / np.maximum(demand - car.grip_k, car.grip(0) / top**2))
 
 
 def spare_grip(car, v, curvature):
     """Tyre force (N) left for driving or braking after cornering (friction circle)."""
-    grip = car.mu * car.mass * G
-    return sqrt(max(0.0, grip**2 - (car.mass * v**2 * curvature) ** 2))
+    return sqrt(max(0.0, car.grip(v)**2 - (car.mass * v**2 * curvature) ** 2))
 
 
 def drive_acceleration(car, v, curvature=0.0):

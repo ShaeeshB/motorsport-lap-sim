@@ -10,10 +10,11 @@ def test_drag_power_equals_engine_power_at_top_speed():
     assert car.drag_k * v**2 * v == pytest.approx(car.power)
 
 
-def test_braking_matches_numerical_integration():
-    car = Car()
+@pytest.mark.parametrize("car", [Car(), Car(cl_a=2.0)])
+def test_braking_matches_numerical_integration(car):
     # dx = v dv / deceleration
-    expected, _ = quad(lambda v: v / (car.mu * G + car.drag_k * v**2 / car.mass), 25, 80)
+    expected, _ = quad(lambda v: v / (car.mu * (G + 0.5 * car.air_density * car.cl_a * v**2 / car.mass)
+                                    + car.drag_k * v**2 / car.mass), 25, 80)
     assert braking_distance(car, 80, 25) == pytest.approx(expected)
 
 

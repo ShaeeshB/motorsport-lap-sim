@@ -11,6 +11,7 @@ class Car:
     mass: float = 800.0       # kg, including driver
     power: float = 700e3      # W, at the wheels
     cd_a: float = 1.2         # m^2, drag coefficient * frontal area
+    cl_a: float = 0.0         # m^2, downforce coefficient * area, positive pushes down
     mu: float = 1.6           # tyre-road friction coefficient
     air_density: float = 1.225  # kg/m^3
 
@@ -19,6 +20,15 @@ class Car:
         """k in F_drag = k * v^2, kg/m."""
         return 0.5 * self.air_density * self.cd_a
 
+    @property
+    def grip_k(self):
+        """Extra grip force per v^2 from downforce, kg/m."""
+        return 0.5 * self.air_density * self.cl_a * self.mu
+
+    def grip(self, v):
+        """Total tyre grip force (N) at speed v (m/s)."""
+        return self.mu * self.mass * G + self.grip_k * v**2
+
 
 def top_speed(car):
     """Speed (m/s) at which engine power equals drag power: P = k v^3."""
@@ -26,10 +36,10 @@ def top_speed(car):
 
 
 def braking_distance(car, v_start, v_end=0.0):
-    """Distance (m) to slow from v_start to v_end (m/s), grip-limited and helped by drag."""
+    """Distance (m) to slow from v_start to v_end (m/s), grip-limited and helped by drag and downforce."""
     if not 0 <= v_end <= v_start:
         raise ValueError("need 0 <= v_end <= v_start (m/s)")
-    k, grip = car.drag_k, car.mu * car.mass * G
+    k, grip = car.drag_k + car.grip_k, car.grip(0)
     return car.mass / (2 * k) * log((grip + k * v_start**2) / (grip + k * v_end**2))
 
 

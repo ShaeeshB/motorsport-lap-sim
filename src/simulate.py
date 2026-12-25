@@ -18,6 +18,7 @@ SETUPS = {
     "Baseline": BASE,
     "+10% grip": replace(BASE, mu=BASE.mu * 1.1),
     "+10% power": replace(BASE, power=BASE.power * 1.1),
+    "+Downforce": replace(BASE, cl_a=2.0, cd_a=BASE.cd_a + 0.3),  # wings also add drag
 }
 COLOURS = dict(zip(SETUPS, ["#257de0", "#f47230", "#00b894", "#f2a600",  # up to 8 setups
                             "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]))
@@ -71,7 +72,7 @@ def plot_comparison(laps):
                             textcoords="offset points", va="center", color=INK)
     top.set(ylabel="Speed (km/h)", ylim=0)
     top.set_title("Setup comparison (simulated)", pad=28)
-    top.legend(loc="lower left", bbox_to_anchor=(0, 1), ncols=3, borderaxespad=0.2)
+    top.legend(loc="lower left", bbox_to_anchor=(0, 1), ncols=4, borderaxespad=0.2)
     bottom.set(xlabel="Distance (m)", ylabel="Time vs baseline (s)\nlower is faster",
                xlim=(0, x[-1]))
     save(fig, "comparison.png")

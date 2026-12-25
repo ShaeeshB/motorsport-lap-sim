@@ -26,25 +26,37 @@ balance:
 
 Because of the cube root, 10% more power gives only about 3% more top speed.
 
+## Downforce and grip
+
+Wings push the car down with a force that, like drag, grows with v²:
+
+    F_down = 1/2 rho ClA v^2 = c v^2
+
+It loads the tyres without adding mass, so total grip becomes
+
+    F_grip(v) = mu (m g + c v^2) = mu m g + mu c v^2
+
+The code calls `mu c` `grip_k`. `ClA` is positive downwards and 0 by default.
+
 ## Braking
 
-The tyres can push back with at most `F_brake = mu m g`. Drag helps, so
+The tyres can push back with at most `F_brake = F_grip(v)`. Drag helps, so
 
-    -m v dv/dx = mu m g + k v^2
+    -m v dv/dx = mu m g + K v^2,     K = k + mu c
 
 Separating variables and integrating from v1 down to v2:
 
-    d = m/(2k) * ln( (mu m g + k v1^2) / (mu m g + k v2^2) )
+    d = m/(2K) * ln( (mu m g + K v1^2) / (mu m g + K v2^2) )
 
-As k goes to 0 this becomes the familiar `d = (v1^2 - v2^2) / (2 mu g)`. In that
+As K goes to 0 this becomes the familiar `d = (v1^2 - v2^2) / (2 mu g)`. In that
 limit mass cancels: a heavier car has more grip force but needs more to stop.
 
 ## Assumptions
 
 1. The car is a point mass on a flat, straight road, with no wind.
 2. Friction `mu` is constant: no tyre temperature, wear, slip or load sensitivity.
-3. No downforce, so braking grip is the same at every speed. This is the largest
-   error for a high-downforce car, which would brake much harder at high speed.
+3. `ClA` and `CdA` are constant: no change with ride height, pitch, yaw or DRS.
+   Downforce is shared so that all tyres stay equally loaded for their grip.
 4. All four tyres reach their grip limit together; weight transfer is ignored.
 5. Brakes are strong enough that the tyres are always the limit, and act instantly.
 6. Power is constant at every speed: no gears, torque curve or drivetrain loss.
